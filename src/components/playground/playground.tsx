@@ -302,7 +302,78 @@ const Playground = ({ baseImageURL }: PlaygroundProps) => {
     isDrawing.current = false;
   };
 
+  const drawingSideButtons = () => {
+    return (
+      <div>
+        <strong>Drawing</strong>
+        <br />
+        <div className="text-center">
+          {/* Exit draw mode button */}
+          <button
+            type="button"
+            className={`btn m-1 ${tool === "" ? "btn-warning" : "btn-secondary"}`}
+            disabled={selectedId != null}
+            onClick={() => setTool("")}>
+            None <i className="bi bi-ban-fill ms-1"></i>
+          </button>
+          {/* Enter draw mode button */}
+          <button
+            type="button"
+            className={`btn m-1 ${tool === "pen" ? "btn-warning" : "btn-secondary"}`}
+            disabled={selectedId != null}
+            onClick={() => setTool("pen")}>
+            Draw <i className="bi bi-pencil-fill ms-1"></i>
+          </button>
+          {/* Enter eraser mode button */}
+          <button
+            type="button"
+            className={`btn m-1 ${tool === "eraser" ? "btn-warning" : "btn-secondary"}`}
+            disabled={selectedId != null}
+            onClick={() => setTool("eraser")}>
+            Erase <i className="bi bi-eraser-fill ms-1"></i>
+          </button>
+          {/* Erase all lines button */}
+          <button
+            type="button"
+            className="btn btn-secondary m-1"
+            disabled={selectedId != null}
+            onClick={() => setLines([])}>
+            Erase All <i className="bi bi-trash-fill ms-1 text-danger"></i>
+          </button>
+          <hr />
+          {/* Customize stroke width */}
+          <div>
+            <label htmlFor="strokeWidthRange" className="form-label">Stroke width: <strong>{strokeWidth}</strong></label>
+            <div className="form-range" data-bs-bubble>
+              <input
+                type="range"
+                className="form-range-input"
+                min={1} max={10} step={0.1}
+                defaultValue={strokeWidth}
+                onChange={(event) => { setStrokeWidth(Number(event.target.value)) }}
+                id="strokeWidthRange" />
+            </div>
+          </div>
+          <hr />
+          {/* Stroke color picker */}
+          <div>
+            <label htmlFor="strokeColorPicker" className="form-label">Color picker</label>
+            <input
+              type="color"
+              className="form-control form-control-color"
+              id="strokeColorPicker"
+              defaultValue="#ffc107"
+              onChange={(event) => { setStrokeColor(event.target.value) }}
+              title="Choose a color" />
+          </div>
+        </div>
+        <hr />
+      </div>
+    )
+  }
+
   // #endregion
+  
   return (
     <div>
       {/* Main edit display */}
@@ -389,69 +460,7 @@ const Playground = ({ baseImageURL }: PlaygroundProps) => {
           {/* Side buttons */}
           <div className="w-75 mx-auto">
             {/* Drawing */}
-            <strong>Drawing</strong>
-            <br />
-            <div className="text-center">
-              {/* Exit draw mode button */}
-              <button
-                type="button"
-                className={`btn m-1 ${tool === "" ? "btn-warning" : "btn-secondary"}`}
-                disabled={selectedId != null}
-                onClick={() => setTool("")}>
-                None <i className="bi bi-ban-fill ms-1"></i>
-              </button>
-              {/* Enter draw mode button */}
-              <button
-                type="button"
-                className={`btn m-1 ${tool === "pen" ? "btn-warning" : "btn-secondary"}`}
-                disabled={selectedId != null}
-                onClick={() => setTool("pen")}>
-                Draw <i className="bi bi-pencil-fill ms-1"></i>
-              </button>
-              {/* Enter eraser mode button */}
-              <button
-                type="button"
-                className={`btn m-1 ${tool === "eraser" ? "btn-warning" : "btn-secondary"}`}
-                disabled={selectedId != null}
-                onClick={() => setTool("eraser")}>
-                Erase <i className="bi bi-eraser-fill ms-1"></i>
-              </button>
-              {/* Erase all lines button */}
-              <button
-                type="button"
-                className="btn btn-secondary m-1"
-                disabled={selectedId != null}
-                onClick={() => setLines([])}>
-                Erase All <i className="bi bi-trash-fill ms-1 text-danger"></i>
-              </button>
-              <hr />
-              {/* Customize stroke width */}
-              <div>
-                <label htmlFor="strokeWidthRange" className="form-label">Stroke width: <strong>{strokeWidth}</strong></label>
-                <div className="form-range" data-bs-bubble>
-                  <input
-                    type="range"
-                    className="form-range-input"
-                    min={1} max={10} step={0.1}
-                    defaultValue={strokeWidth}
-                    onChange={(event) => { setStrokeWidth(Number(event.target.value)) }}
-                    id="strokeWidthRange" />
-                </div>
-              </div>
-              <hr />
-              {/* Stroke color picker */}
-              <div>
-                <label htmlFor="strokeColorPicker" className="form-label">Color picker</label>
-                <input
-                  type="color"
-                  className="form-control form-control-color"
-                  id="strokeColorPicker"
-                  defaultValue="#ffc107"
-                  onChange={(event) => { setStrokeColor(event.target.value) }}
-                  title="Choose a color" />
-              </div>
-            </div>
-            <hr />
+            {/* {drawingSideButtons()} */}
             {/* Operations */}
             <strong>Operations</strong>
             <br />
