@@ -314,6 +314,23 @@
     ]
   },
   {
+    "name": "Hudson",
+    "id": "hudson",
+    "img": "/images/heroes/hudson.png",
+    "items": [
+      "/images/items/hudson/hudson1.png",
+      "/images/items/hudson/hudson2.png",
+      "/images/items/hudson/hudson3.png",
+      "/images/items/hudson/hudson4.png",
+      "/images/items/hudson/hudson5.png",
+      "/images/items/hudson/hudson6.png",
+      "/images/items/hudson/hudson7.png",
+      "/images/items/hudson/hudson8.png",
+      "/images/items/hudson/hudson9.png",
+      "/images/items/hudson/hudson10.png"
+    ]
+  },
+  {
     "name": "Illari",
     "id": "illari",
     "img": "/images/heroes/illari.png",
